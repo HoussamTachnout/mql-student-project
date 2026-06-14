@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StudentDaoImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">student-manager</a> &gt; <a href="index.source.html" class="el_package">org.mql.student.dao</a> &gt; <span class="el_source">StudentDaoImpl.java</span></div><h1>StudentDaoImpl.java</h1><pre class="source lang-java linenums">package org.mql.student.dao;
+
+import java.util.List;
+import java.util.Vector;
+
+import org.mql.parser.XMLNode;
+import org.mql.student.models.Student;
+
+public class StudentDaoImpl implements StudentDao {
+    private List&lt;Student&gt; students;
+
+    private XMLNode root;
+
+<span class="nc" id="L14">    public StudentDaoImpl() {</span>
+        try {
+<span class="nc" id="L16">            String path = ClassLoader.getSystemResource(&quot;db.xml&quot;).getPath();</span>
+<span class="nc" id="L17">            this.root = new XMLNode(path);</span>
+<span class="nc" id="L18">        } catch (Exception e) {</span>
+<span class="nc" id="L19">            e.printStackTrace();</span>
+<span class="nc" id="L20">        }</span>
+<span class="nc" id="L21">    }</span>
+
+    @Override
+    public List&lt;Student&gt; selectAllStudents() {
+<span class="nc" id="L25">        students = new Vector&lt;Student&gt;();</span>
+<span class="nc bnc" id="L26" title="All 2 branches missed.">        if (root == null)</span>
+<span class="nc" id="L27">            return students;</span>
+<span class="nc" id="L28">        XMLNode[] studentsNodes = root.children();</span>
+<span class="nc bnc" id="L29" title="All 2 branches missed.">        for (XMLNode node : studentsNodes) {</span>
+<span class="nc" id="L30">            Student s = new Student();</span>
+            
+<span class="nc" id="L32">            String idValue = node.child(&quot;id&quot;).getValue();</span>
+            
+<span class="nc" id="L34">            s.setId(Integer.parseInt(idValue));</span>
+<span class="nc" id="L35">            s.setFirstName(node.child(&quot;firstName&quot;).getValue());</span>
+<span class="nc" id="L36">            s.setLastName(node.child(&quot;lastName&quot;).getValue());</span>
+<span class="nc" id="L37">            s.setEmail(node.child(&quot;email&quot;).getValue());</span>
+<span class="nc" id="L38">            s.setBirthDate(Integer.parseInt(node.child(&quot;birthDate&quot;).getValue()));</span>
+<span class="nc" id="L39">            students.add(s);</span>
+        }
+<span class="nc" id="L41">        return students;</span>
+    }
+
+    @Override
+    public Student selectStudentById(int id) {
+<span class="nc bnc" id="L46" title="All 2 branches missed.">        if (root == null)</span>
+<span class="nc" id="L47">            return null;</span>
+
+<span class="nc" id="L49">        XMLNode[] studentNodes = root.children();</span>
+
+<span class="nc bnc" id="L51" title="All 2 branches missed.">        for (XMLNode node : studentNodes) {</span>
+<span class="nc bnc" id="L52" title="All 2 branches missed.">            if (&quot;student&quot;.equals(node.getName())) {</span>
+<span class="nc" id="L53">                String idStr = node.child(&quot;id&quot;).getValue();</span>
+
+<span class="nc bnc" id="L55" title="All 4 branches missed.">                if (idStr != null &amp;&amp; Integer.parseInt(idStr) == id) {</span>
+<span class="nc" id="L56">                    return new Student(</span>
+<span class="nc" id="L57">                        Integer.parseInt(idStr),</span>
+<span class="nc" id="L58">                        node.child(&quot;firstName&quot;).getValue(),</span>
+<span class="nc" id="L59">                        node.child(&quot;lastName&quot;).getValue(),</span>
+<span class="nc" id="L60">                        node.child(&quot;email&quot;).getValue(),</span>
+<span class="nc" id="L61">                        Integer.parseInt(node.child(&quot;birthDate&quot;).getValue())</span>
+                    );
+                }
+            }
+        }
+<span class="nc" id="L66">        return null;</span>
+
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

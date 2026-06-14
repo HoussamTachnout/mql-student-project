@@ -1,1 +1,6 @@
+org\mql\student\dao\StudentDao.class
+org\mql\student\dao\StudentDaoImpl.class
+org\mql\student\business\StudentService.class
+org\mql\student\business\StudentServiceDefault.class
+org\mql\student\models\Student.class
 org\mql\student\App.class
