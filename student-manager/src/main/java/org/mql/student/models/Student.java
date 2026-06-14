@@ -5,12 +5,12 @@ public class Student {
     private String firstName;
     private String lastName;
     private String email;
-    private int birthDate;
+    private String  birthDate;
 
     public Student() {
     }
 
-    public Student(int id, String firstName, String lastName, String email, int birthDate) {
+    public Student(int id, String firstName, String lastName, String email, String birthDate) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -50,12 +50,12 @@ public class Student {
         this.email = email;
     }
 
-    public int getBirthDate() {
+    public String getBirthDate() {
         return birthDate;
     }
 
 
-    public void setBirthDate(int birthDate) {
+    public void setBirthDate(String birthDate) {
         this.birthDate = birthDate;
     }
 

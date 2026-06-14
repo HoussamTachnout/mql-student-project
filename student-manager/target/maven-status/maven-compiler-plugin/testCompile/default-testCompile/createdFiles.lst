@@ -1,3 +1,4 @@
 org\mql\student\business\StudentServiceTest.class
 org\mql\student\AppTest.class
+org\mql\student\dao\StudentDaoImplTest.class
 org\mql\student\dao\StudentDaoFake.class

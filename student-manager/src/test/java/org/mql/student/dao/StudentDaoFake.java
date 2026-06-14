@@ -10,9 +10,9 @@ public class StudentDaoFake implements StudentDao {
 
     public StudentDaoFake() {
         students = new Vector<Student>();
-        students.add(new Student(1, "John", "Doe", "john.doe@example.com", 1990));
-        students.add(new Student(2, "Jane", "Smith", "jane.smith@example.com", 1992));
-        students.add(new Student(3, "Bob", "Johnson", "bob.johnson@example.com", 1988));
+        students.add(new Student(1, "John", "Doe", "john.doe@example.com", "1990-01-01"));
+        students.add(new Student(2, "Jane", "Smith", "jane.smith@example.com", "1992-01-01"));
+        students.add(new Student(3, "Bob", "Johnson", "bob.johnson@example.com", "1988-01-01"));
     }
 
     @Override

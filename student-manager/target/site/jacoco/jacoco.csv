@@ -1,5 +1,5 @@
 GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
 student-manager,org.mql.student.business,StudentServiceDefault,0,15,0,0,0,5,0,3,0,3
 student-manager,org.mql.student,App,7,0,0,0,3,0,2,0,2,0
-student-manager,org.mql.student.models,Student,41,27,0,0,15,10,9,4,9,4
-student-manager,org.mql.student.dao,StudentDaoImpl,160,0,14,0,35,0,10,0,3,0
+student-manager,org.mql.student.models,Student,18,50,0,0,3,22,3,10,3,10
+student-manager,org.mql.student.dao,StudentDaoImpl,30,128,5,9,10,25,5,5,0,3

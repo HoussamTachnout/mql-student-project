@@ -35,7 +35,7 @@ public class StudentDaoImpl implements StudentDao {
             s.setFirstName(node.child("firstName").getValue());
             s.setLastName(node.child("lastName").getValue());
             s.setEmail(node.child("email").getValue());
-            s.setBirthDate(Integer.parseInt(node.child("birthDate").getValue()));
+            s.setBirthDate(node.child("birthDate").getValue());
             students.add(s);
         }
         return students;
@@ -58,7 +58,7 @@ public class StudentDaoImpl implements StudentDao {
                         node.child("firstName").getValue(),
                         node.child("lastName").getValue(),
                         node.child("email").getValue(),
-                        Integer.parseInt(node.child("birthDate").getValue())
+                        node.child("birthDate").getValue()
                     );
                 }
             }
