@@ -10,6 +10,11 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
+    # INDISPENSABLE : Autorise GitHub Actions à modifier les fichiers (pour ajouter le badge)
+    permissions:
+      contents: write
+
+
     steps:
     - name: Checkout du code
       uses: actions/checkout@v4
@@ -28,3 +33,20 @@ jobs:
     - name: Build et Tests de student-manager
       run: mvn clean test
       working-directory: ./student-manager
+
+    
+    - name: Générer le badge JaCoCo
+      uses: cicirello/jacoco-badge-generator@v2
+      with:
+        # On pointe vers le fichier CSV généré par Maven dans le projet student-manager
+        jacoco-csv-file: student-manager/target/site/jacoco/jacoco.csv
+        # Le dossier où l'image SVG sera sauvegardée
+        badges-directory: .github/badges
+
+    - name: Commit et Push du badge sur GitHub
+      run: |
+        git config --global user.name "github-actions"
+        git config --global user.email "github-actions@github.com"
+        git add .github/badges/jacoco.svg
+        git commit -m "Mise à jour du badge JaCoCo [skip ci]" || echo "Aucun changement dans la couverture"
+        git push
