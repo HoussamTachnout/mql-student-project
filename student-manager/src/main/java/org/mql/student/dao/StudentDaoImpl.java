@@ -16,8 +16,7 @@ public class StudentDaoImpl implements StudentDao {
             String path = ClassLoader.getSystemResource("db.xml").getPath();
             this.root = new XMLNode(path);
         } catch (Exception e) {
-            e.printStackTrace();
-        }
+            throw new RuntimeException("Erreur critique lors du parsing XML", e);        }
     }
 
     @Override
