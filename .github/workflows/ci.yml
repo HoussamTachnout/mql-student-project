@@ -45,9 +45,9 @@ jobs:
         -Dsonar.projectKey=HoussamTachnout_mql-student-project
         -Dsonar.organization=houssamtachnout 
         -Dsonar.host.url=https://sonarcloud.io 
-        # Sonar lira automatiquement le rapport de couverture généré par JaCoCo à l'étape précédente
-        # Pour forcer GitHub Actions à "patienter" jusqu'à ce que SonarCloud rende son verdict
         -Dsonar.qualitygate.wait=true
+        # Sonar lira automatiquement le rapport de couverture généré par JaCoCo à l'étape précédente
+        # Dsonar.qualitygate.wait=true Pour forcer GitHub Actions à "patienter" jusqu'à ce que SonarCloud rende son verdict
       working-directory: ./student-manager
 
 
