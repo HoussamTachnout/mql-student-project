@@ -31,11 +31,11 @@ public class StudentDaoImplTest {
     }
     
    
-    // @Test
-    // public void testSelectStudentById_WhenExists(){
-    //     Student student = studentDao.selectStudentById(1);
+    @Test
+    public void testSelectStudentById_WhenExists(){
+        Student student = studentDao.selectStudentById(1);
 
-    //     assertNull(student, "Un Id inexistant doit retourner null");
-    // }
+        assertEquals(1, student.getId());
+    }
     
 }
