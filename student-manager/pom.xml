@@ -135,7 +135,7 @@
     <configuration>
         <archive>
             <manifest>
-                <mainClass>org.mql.student</mainClass>
+                <mainClass>org.mql.student.App</mainClass>
             </manifest>
         </archive>
         <descriptorRefs>
